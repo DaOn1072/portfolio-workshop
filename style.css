@@ -253,76 +253,111 @@ ul, ol { list-style: none; }
     border: 1px solid var(--c-line);
 }
 
-/* ===== 자격증 ===== */
-.cert-grid {
+/* ===== 기술 · 자격증 (한 섹션) ===== */
+.section-compact { padding: 96px 0; }
+
+.sc-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    align-items: stretch;
 }
 
-.cert-card {
+.sc-panel {
+    padding: 28px;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: #fff;
+}
+
+.sc-title {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 24px;
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-md);
-    background: #fff;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
 }
 
-.cert-card:hover {
-    border-color: var(--c-primary);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+.sc-count {
+    min-width: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+    font-size: 13px;
+    line-height: 22px;
+    text-align: center;
 }
+
+/* 기술: 분류 | 칩 형태의 촘촘한 행 */
+.skill-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+}
+
+.skill-row + .skill-row { border-top: 1px dashed var(--c-line); }
+
+.skill-row dt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--c-text-sub);
+}
+
+.skill-row .chips li {
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.skill-row .chips li:hover {
+    border-color: #c9dcfb;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+}
+
+/* 자격증: 아이콘 + 이름 + 발급기관 목록 */
+.cert-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.cert-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--c-bg-alt);
+    transition: background 0.2s;
+}
+
+.cert-item:hover { background: var(--c-primary-soft); }
 
 .cert-icon {
     flex-shrink: 0;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: var(--c-primary-soft);
-    font-size: 24px;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 20px;
 }
 
-.cert-card h3 {
-    font-size: 17px;
+.cert-name {
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.4;
 }
 
-.cert-card p {
-    font-size: 14px;
+.cert-org {
+    font-size: 13px;
     color: var(--c-text-weak);
-}
-
-/* ===== 기술 스택 ===== */
-.skill-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-}
-
-.skill-card {
-    padding: 28px;
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-md);
-    background: #fff;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-
-.skill-card:hover {
-    border-color: var(--c-primary);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.skill-card h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 16px;
 }
 
 /* ===== 프로젝트 카드 ===== */
@@ -330,35 +365,220 @@ ul, ol { list-style: none; }
     background: #fff;
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
-    padding: 48px;
+    padding: 32px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.3s, border-color 0.3s;
 }
 
-.project-head {
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--c-line);
+.project + .project { margin-top: 24px; }
+
+.project:hover,
+.project.is-open {
+    border-color: #c9dcfb;
+    box-shadow: 0 12px 40px rgba(49, 130, 246, 0.08);
+}
+
+/* --- 접힌 상태 요약: 썸네일 + 정보 --- */
+.project-summary-card {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.project-thumb {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--c-bg-soft);
+}
+
+.project-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project:hover .project-thumb img { transform: scale(1.03); }
+
+.project-thumb figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(25, 31, 40, 0.7);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .project-no {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 14px;
     font-weight: 700;
     color: var(--c-primary);
     margin-bottom: 6px;
 }
 
+.project-tag {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--c-bg-soft);
+    color: var(--c-text-sub);
+    font-size: 12px;
+}
+
 .project-title {
-    font-size: clamp(24px, 3vw, 30px);
+    font-size: clamp(22px, 2.6vw, 28px);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.project-desc {
+    font-size: 16px;
+    color: var(--c-text-sub);
     margin-bottom: 16px;
 }
 
-.project-summary {
-    font-size: 17px;
-    color: var(--c-text-sub);
-    margin-bottom: 28px;
+.highlights {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 16px;
 }
+
+.highlights li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.highlights li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--c-primary);
+    font-weight: 800;
+}
+
+.chip-more {
+    color: var(--c-primary) !important;
+    border-color: #c9dcfb !important;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* 자세히 보기 / 접기 버튼 */
+.toggle-btn,
+.collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--c-primary);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.toggle-btn:hover,
+.collapse-btn:hover {
+    background: var(--c-primary-dark);
+    transform: translateY(-2px);
+}
+
+.toggle-icon {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+.project.is-open .toggle-btn {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+}
+
+.project.is-open .toggle-icon { transform: translateY(2px) rotate(-135deg); }
+
+.toggle-btn:focus-visible,
+.collapse-btn:focus-visible {
+    outline: 3px solid var(--c-primary);
+    outline-offset: 3px;
+}
+
+.detail-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--c-text-weak);
+}
+
+.project.is-open .detail-hint { visibility: hidden; }
+
+/* --- 펼침 영역: grid-rows 0fr → 1fr 로 높이 애니메이션 --- */
+.project-detail {
+    display: grid;
+    grid-template-rows: 1fr;          /* JS가 없으면 항상 펼쳐진 상태 */
+    transition: grid-template-rows 0.45s ease, opacity 0.35s ease;
+}
+
+.project-detail-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.js .project-detail {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.js .project.is-open .project-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.project-detail-inner > .project-block:first-child {
+    margin-top: 32px;
+    border-top: 1px solid var(--c-line);
+}
+
+.detail-footer {
+    padding-top: 40px;
+    text-align: center;
+}
+
+.js .detail-footer { display: block; }
+.detail-footer { display: none; }
+
+.collapse-btn {
+    background: var(--c-bg-soft);
+    color: var(--c-text-sub);
+}
+
+.collapse-btn:hover { background: var(--c-line); }
+
+/* 상세 안의 시연 영상 */
+.project-detail .media { max-width: 640px; }
 
 .project-meta {
     display: grid;
@@ -397,13 +617,6 @@ ul, ol { list-style: none; }
 }
 
 /* 시연 링크 / 미디어 */
-.project-links {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
 .link-btn {
     display: inline-flex;
     align-items: center;
@@ -420,12 +633,6 @@ ul, ol { list-style: none; }
 .link-btn:hover {
     background: #333d4b;
     transform: translateY(-2px);
-}
-
-.media-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
 }
 
 .media img {
@@ -631,15 +838,27 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .project-detail, .toggle-icon, .project-thumb img { transition: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== 태블릿: 썸네일을 위로 ===== */
+@media (max-width: 820px) {
+    .sc-grid { grid-template-columns: 1fr; }
+    .project-summary-card { grid-template-columns: 1fr; gap: 20px; }
+    .project-thumb img { aspect-ratio: 16 / 9; }
 }
 
 /* ===== 모바일 ===== */
 @media (max-width: 640px) {
     .nav-links a { padding: 6px 10px; font-size: 14px; }
     .section { padding: 88px 0; }
-    .project { padding: 28px 20px; }
+    .project { padding: 20px; }
+    .section-compact { padding: 72px 0; }
+    .sc-panel { padding: 20px; }
+    .skill-row { grid-template-columns: 1fr; gap: 8px; }
     .trouble { padding: 20px; }
+    .project-actions > * { flex: 1; justify-content: center; }
     .project-meta { padding: 18px; }
     .project-meta > div { grid-template-columns: 1fr; gap: 4px; }
     .hero-actions .btn { flex: 1; justify-content: center; }
@@ -653,6 +872,10 @@ code {
     .section { padding: 40px 0; }
     .section-alt { background: none; }
     .project { box-shadow: none; padding: 0; border: none; }
+    /* 인쇄할 때는 접힌 카드도 모두 펼쳐서 출력 */
+    .js .project-detail { grid-template-rows: 1fr; opacity: 1; }
+    .toggle-btn, .detail-hint, .detail-footer, .chip-more { display: none !important; }
+    .project-summary-card { grid-template-columns: 240px 1fr; }
     .project-block, .step, .achievements li, .media { break-inside: avoid; }
     .link-btn { background: none; color: var(--c-text); padding: 0; }
     .link-btn::after { content: " (" attr(href) ")"; font-weight: 400; color: var(--c-text-sub); }
