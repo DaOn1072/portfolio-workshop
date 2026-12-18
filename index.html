@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Developer Portfolio</title>
+    <meta name="description" content="기능의 완성에서 서비스의 안정성까지 고민하는 백엔드 개발자 포트폴리오">
+    <!-- Pretendard: 국내 서비스·포트폴리오에서 가장 많이 쓰이는 한글 웹폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#about" class="nav-logo">Portfolio<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#about">소개</a>
+                <a href="#certs">자격증</a>
+                <a href="#skills">기술</a>
+                <a href="#projects">프로젝트</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 소개 섹션 -->
+        <section id="about" class="hero">
+            <div class="container">
+                <span class="badge reveal">Backend Developer</span>
+
+                <h1 class="hero-title reveal">
+                    기능의 완성에서<br>
+                    <em>서비스의 안정성</em>까지<br>
+                    고민하는 개발자입니다.
+                </h1>
+
+                <p class="hero-desc reveal">
+                    정상적인 동작뿐만 아니라 예상치 못한 상황과 예외까지 고려하며,
+                    사용자가 신뢰할 수 있는 서비스를 만들고자 합니다.
+                </p>
+
+                <ul class="keywords reveal">
+                    <li>#예외_상황_고려</li>
+                    <li>#데이터_무결성</li>
+                    <li>#트랜잭션</li>
+                    <li>#서비스_안정성</li>
+                </ul>
+
+                <div class="hero-actions reveal">
+                    <a href="#projects" class="btn btn-primary">
+                        프로젝트 보러가기
+                        <span class="btn-arrow" aria-hidden="true">↓</span>
+                    </a>
+                    <a href="#skills" class="btn btn-ghost">기술 스택 보기</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 자격증 섹션 -->
+        <section id="certs" class="section section-alt">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-label">Certifications</p>
+                    <h2 class="section-title">취득 자격증</h2>
+                </header>
+
+                <ul class="cert-grid">
+                    <li class="cert-card reveal">
+                        <span class="cert-icon" aria-hidden="true">🏅</span>
+                        <div>
+                            <h3>정보처리기사</h3>
+                            <p>한국산업인력공단</p>
+                        </div>
+                    </li>
+                    <li class="cert-card reveal">
+                        <span class="cert-icon" aria-hidden="true">🗄️</span>
+                        <div>
+                            <h3>SQLD</h3>
+                            <p>한국데이터산업진흥원</p>
+                        </div>
+                    </li>
+                    <li class="cert-card reveal">
+                        <span class="cert-icon" aria-hidden="true">📊</span>
+                        <div>
+                            <h3>ITQ OA 마스터</h3>
+                            <p>한국생산성본부</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. 기술 스택 섹션 -->
+        <section id="skills" class="section">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-label">Skills</p>
+                    <h2 class="section-title">사용 기술</h2>
+                </header>
+
+                <div class="skill-grid">
+                    <div class="skill-card reveal">
+                        <h3>Backend</h3>
+                        <ul class="chips">
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>Spring Security</li>
+                            <li>JPA</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Database</h3>
+                        <ul class="chips">
+                            <li>MySQL</li>
+                            <li>MariaDB</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>Frontend · Mobile</h3>
+                        <ul class="chips">
+                            <li>React</li>
+                            <li>React Native</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>IoT</h3>
+                        <ul class="chips">
+                            <li>MQTT</li>
+                            <li>Arduino</li>
+                            <li>Raspberry Pi</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card reveal">
+                        <h3>AI · Data</h3>
+                        <ul class="chips">
+                            <li>Python</li>
+                            <li>FastAPI</li>
+                            <li>KoBART</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 프로젝트 섹션 -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="section-label">Projects</p>
+                    <h2 class="section-title">프로젝트</h2>
+                </header>
+
+                <article class="project reveal">
+                    <!-- 프로젝트 요약 -->
+                    <header class="project-head">
+                        <p class="project-no">Project 01</p>
+                        <h3 class="project-title">스마트 아파트 통합 매니지먼트 시스템</h3>
+                        <p class="project-summary">
+                            개별적으로 운영되는 아파트 관리 기능을 통합하기 위해 Spring Boot와 IoT 기술을 기반으로
+                            관리자 웹과 입주민 모바일 앱을 연동한 통합 관리 시스템을 구축하였습니다.
+                        </p>
+
+                        <dl class="project-meta">
+                            <div>
+                                <dt>역할</dt>
+                                <dd>풀스택 개발 및 IoT 기기 연동</dd>
+                            </div>
+                            <div>
+                                <dt>담당</dt>
+                                <dd>입주민 모바일 앱 · 공동현관 출입 관리 시스템 · 세대/민원 관리 관리자 웹</dd>
+                            </div>
+                            <div>
+                                <dt>기술</dt>
+                                <dd>
+                                    <ul class="chips chips-sm">
+                                        <li>Java</li>
+                                        <li>Spring Boot</li>
+                                        <li>Spring Security</li>
+                                        <li>JPA</li>
+                                        <li>MySQL</li>
+                                        <li>MariaDB</li>
+                                        <li>React</li>
+                                        <li>React Native</li>
+                                        <li>Python</li>
+                                        <li>FastAPI</li>
+                                        <li>MQTT</li>
+                                        <li>Arduino</li>
+                                        <li>Raspberry Pi</li>
+                                        <li>KoBART</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <div class="project-links">
+                            <a href="https://www.youtube.com/watch?v=43mlDr0dnbs" class="link-btn" target="_blank" rel="noopener noreferrer">
+                                ▶ 시연 영상 보기 <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </header>
+
+                    <!-- 시연 -->
+                    <div class="project-block">
+                        <h4 class="block-title">시연</h4>
+                        <div class="media-grid">
+                            <figure class="media">
+                                <img src="door.jpg" alt="키패드와 LCD가 달린 공동현관 출입 관리 장치 프로토타입" loading="lazy">
+                                <figcaption>공동현관 출입 관리 장치 프로토타입 · 비밀번호 / 카드 인증</figcaption>
+                            </figure>
+                            <figure class="media">
+                                <a href="https://www.youtube.com/watch?v=43mlDr0dnbs" class="video-thumb" target="_blank" rel="noopener noreferrer" aria-label="시연 영상 유튜브에서 보기">
+                                    <img src="https://img.youtube.com/vi/43mlDr0dnbs/hqdefault.jpg" alt="시연 영상 썸네일" loading="lazy">
+                                    <span class="play" aria-hidden="true">▶</span>
+                                </a>
+                                <figcaption>시연 영상 · 클릭하면 유튜브에서 재생됩니다</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- 핵심 성과 -->
+                    <div class="project-block">
+                        <h4 class="block-title">핵심 구현</h4>
+                        <ol class="achievements">
+                            <li>
+                                <strong>MQTT 기반 공동현관 출입 인증</strong>
+                                <span>출입 인증 및 원격 제어 구현</span>
+                            </li>
+                            <li>
+                                <strong>JWT 기반 인증 · 인가</strong>
+                                <span>관리자 / 입주민 권한 분리</span>
+                            </li>
+                            <li>
+                                <strong>멀티 클라이언트 API 연동</strong>
+                                <span>관리자 웹 · 입주민 모바일 앱과 백엔드 API 연동</span>
+                            </li>
+                            <li>
+                                <strong>계정 보안 프로세스</strong>
+                                <span>최초 로그인 및 비밀번호 변경 프로세스 구현</span>
+                            </li>
+                            <li>
+                                <strong>AI 민원 요약</strong>
+                                <span>KoBERT 기반 민원 내용 요약 및 처리 이력 통합 관리</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- 트러블 슈팅 -->
+                    <div class="project-block">
+                        <h4 class="block-title">트러블 슈팅</h4>
+                        <div class="trouble">
+                            <p class="trouble-title">비즈니스 요구사항과 복합 유니크 제약조건 간의 충돌</p>
+
+                            <ol class="steps">
+                                <li class="step step-problem">
+                                    <span class="step-label">문제</span>
+                                    <p>
+                                        Spring Scheduler 기반 AI 민원 자동 요약 기능을 구현하는 과정에서
+                                        서로 다른 민원의 요약 데이터를 저장할 때 <code>Duplicate Entry</code> 오류가 발생했습니다.
+                                    </p>
+                                </li>
+                                <li class="step step-cause">
+                                    <span class="step-label">원인</span>
+                                    <p>
+                                        요약 테이블의 분석 유형과 시작일, 종료일을 조합한 복합 유니크 제약조건으로 인해,
+                                        동일한 날짜에 생성된 서로 다른 민원의 요약 데이터가 중복 데이터로 판단되는 문제를 확인했습니다.
+                                    </p>
+                                </li>
+                                <li class="step step-solve">
+                                    <span class="step-label">해결</span>
+                                    <p>
+                                        민원 단위의 요약 요구사항을 반영하여 유니크 제약조건을 재설계하고,
+                                        기존 데이터의 존재 여부에 따라 저장 및 갱신 로직을 분리했습니다.
+                                        또한 트랜잭션을 적용하여 요약 데이터와 처리 상태 간의 일관성을 보장하도록 개선했습니다.
+                                    </p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- 회고 -->
+                    <div class="project-block">
+                        <h4 class="block-title">회고</h4>
+                        <div class="retro">
+                            <div class="retro-item">
+                                <p class="retro-label">아쉬웠던 점</p>
+                                <p>
+                                    프로젝트를 진행하며 요구사항에 따른 기능 구현과 시스템 간 연동에 집중하였으나,
+                                    데이터 일관성, 동시성 및 장애 상황에 대한 고려가 충분하지 않았던 점이 아쉬웠습니다.
+                                </p>
+                            </div>
+                            <div class="retro-item">
+                                <p class="retro-label">보완을 위한 노력</p>
+                                <p>
+                                    이를 보완하기 위해 도메인 중심의 설계, 트랜잭션 관리, 동시성 제어 및 장애 대응에 대한 학습을 진행하고 있습니다.
+                                </p>
+                            </div>
+                            <div class="retro-item">
+                                <p class="retro-label">앞으로의 목표</p>
+                                <p>
+                                    이후 프로젝트에서는 기능의 정상 동작을 넘어 데이터 무결성과 서비스 안정성까지 고려한 개발을 목표로 하고 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="to-top">
+                    <a href="#about" class="btn btn-ghost">맨 위로 ↑</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Portfolio</p>
+    </footer>
+
+    <script>
+        // 스크롤 시 요소가 부드럽게 나타나는 효과
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+        // 현재 보고 있는 섹션을 네비게이션에 표시
+        const links = document.querySelectorAll('.nav-links a');
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+    </script>
+</body>
+</html>
